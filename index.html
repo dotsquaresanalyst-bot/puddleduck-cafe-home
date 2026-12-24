@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Puddleduck Cafe home page</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="pd" style="font-family: 'Instrument Sans', sans-serif; font-size: 17px; line-height: 1.55; color: #14181a; background: #ffffff; overflow-x: clip">
+
+<div class="dark" style="background: #1f5f6e; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 46px" role="region" aria-label="Shop news">
+<button class="ico" type="button" aria-label="Previous message" data-click="prevMsg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<p style="min-width: min(330px, calc(100% - 140px)); text-align: center; font-family: 'Instrument Serif', serif; font-size: clamp(17px, 4.300vw, 20px); line-height: 1.2" data-text="msg">Add some mousey magic to your home</p>
+<button class="ico" type="button" aria-label="Next message" data-click="nextMsg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button class="ico" type="button" aria-label="Pause messages" data-label="pauseLabel" data-click="togglePause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" data-icon="pauseIcon"></path></svg></button>
+</div>
+
+<header style="position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #e4e0d9">
+<div class="wrap bar" style="min-height: 84px">
+<div style="display: flex; align-items: center">
+<button class="ico burger" type="button" aria-label="Menu" aria-expanded="false" data-click="toggleMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav class="nav" aria-label="Main"><a href="#stickers">Stickers</a><a href="#prints">Prints</a><a href="#club">Mouse Mail Club</a><a href="#story">Our story</a></nav>
+</div>
+<a href="#top" aria-label="Puddleduck Cafe and Gallery, home" style="display: block; line-height: 0"><img src="assets/logo.webp" alt="Puddleduck Cafe &amp; Gallery" style="width: 144px; height: 60px; border-radius: 4px"></a>
+<div style="display: flex; justify-content: flex-end; align-items: center">
+<button class="ico hide" type="button" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg></button>
+<button class="ico hide" type="button" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.6-4.4 3.6-6.5 7.5-6.500s6.9 2.1 7.5 6.5"></path></svg></button>
+<button class="ico" type="button" aria-label="Basket, 0 items" data-label="basketLabel" data-click="toggleBasket"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l1 13H4z"></path><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"></path></svg>
+<span data-if="hasItems" hidden style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; border-radius: 10px; background: #14181a; color: #fff; font-size: 13px; line-height: 20px; font-weight: 600" data-text="count">0</span></button>
+</div>
+</div>
+<nav data-if="menuOpen" hidden aria-label="Mobile" style="display: grid; padding: 4px 24px 20px; font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.6"><a href="#stickers" data-click="toggleMenu" style="text-decoration: none">Stickers</a><a href="#prints" data-click="toggleMenu" style="text-decoration: none">Prints</a><a href="#club" data-click="toggleMenu" style="text-decoration: none">Mouse Mail Club</a><a href="#story" data-click="toggleMenu" style="text-decoration: none">Our story</a></nav>
+<div aria-live="polite" style="position: absolute; right: max(12px, calc(50% - 596px)); top: calc(100% + 10px); width: min(350px, calc(100% - 24px))">
+<div data-if="basketOpen" hidden style="background: #ffffff; border-radius: 14px; box-shadow: 0 14px 40px rgba(20,40,45,.26); padding: 22px; box-sizing: border-box; font-size: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-weight: 600" data-text="basketTitle">Your basket is empty</strong><button class="ico" type="button" aria-label="Close basket" data-click="toggleBasket" style="margin: -10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+<div data-lines></div>
+<div data-if="hasGoods" hidden><p style="margin: 14px 0 8px" data-text="delivery"></p>
+<div style="height: 8px; border-radius: 4px; background: #e4e0d9; overflow: hidden"><div style="height: 100%; background: #2f7f90; border-radius: 4px; transform-origin: 0 50%; transition: transform .5s cubic-bezier(.16,1,.3,1); transform: scaleX(0)" data-progress></div></div></div>
+</div>
+</div>
+</header>
+
+<main id="top">
+<section style="background: #2f7f90; color: #ffffff; overflow: hidden" class="dark">
+<div class="wrap" style="text-align: center; padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(20px, 2.500vw, 36px)">
+<h1 style="font-size: clamp(3.400rem, 7.200vw, 6rem); line-height: .96; letter-spacing: -.02em">Small mice, big adventures</h1>
+<p style="font-size: clamp(1.125rem, 1.500vw, 1.300rem); max-width: 34em; margin: 20px auto 28px">Hand-designed mouse stickers and prints for the dark corners, skirting boards and plug sockets of your home.</p>
+<a class="btn" href="#stickers">Shop the mice</a>
+</div>
+<div class="frieze" role="img" aria-label="Black silhouettes of mice having a tea party with a teapot, cake and cheese">
+<div class="fz" style="left: 0.00%; top: 32.30%; width: 16.97%"><div class="up" style="animation-delay: 0.15s"><div class="hop" style="position: relative"><img src="assets/s_cup.webp" alt=""><span style="position: absolute; left: 54.9%; top: 23.7%; width: 3.9%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; transform: translate(-50%, -50%)"></span><span class="eye" style="left: 54.9%; top: 23.7%; width: 3.9%; aspect-ratio: 1; animation-delay: 0.0s"></span></div></div></div>
+<div class="fz" style="left: 16.55%; top: 86.96%; width: 4.14%"><div class="up" style="animation-delay: 0.22s"><div class="hop" style="position: relative"><img src="assets/s_wedge.webp" alt=""></div></div></div>
+<div class="fz" style="left: 20.41%; top: 38.20%; width: 13.86%"><div class="up" style="animation-delay: 0.29s"><div class="hop" style="position: relative"><img src="assets/s_cakemouse.webp" alt=""><span style="position: absolute; left: 72.0%; top: 26.1%; width: 5.0%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; transform: translate(-50%, -50%)"></span><span class="eye" style="left: 72.0%; top: 26.1%; width: 5.0%; aspect-ratio: 1; animation-delay: -2.2s"></span></div></div></div>
+<div class="fz" style="left: 32.34%; top: 67.39%; width: 10.07%"><div class="up" style="animation-delay: 0.36s"><div class="hop" style="position: relative"><img src="assets/s_cake.webp" alt=""></div></div></div>
+<div class="fz" style="left: 51.52%; top: 15.53%; width: 15.93%"><div class="up" style="animation-delay: 0.43s"><div class="pot" style="position: relative"><img src="assets/s_pot.webp" alt=""></div></div></div>
+<div class="fz" style="left: 42.97%; top: 48.76%; width: 9.72%"><div class="up" style="animation-delay: 0.50s"><div class="hop" style="position: relative"><img src="assets/s_little.webp" alt=""><span style="position: absolute; left: 47.6%; top: 24.7%; width: 6.7%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; transform: translate(-50%, -50%)"></span><span class="eye" style="left: 47.6%; top: 24.7%; width: 6.7%; aspect-ratio: 1; animation-delay: -5.5s"></span></div></div></div>
+<div class="fz" style="left: 63.03%; top: 89.44%; width: 7.52%"><div class="up" style="animation-delay: 0.57s"><div class="hop" style="position: relative"><img src="assets/s_spoon.webp" alt=""></div></div></div>
+<div class="fz" style="left: 67.93%; top: 90.37%; width: 2.76%"><div class="up" style="animation-delay: 0.64s"><div class="hop" style="position: relative"><img src="assets/s_cube.webp" alt=""></div></div></div>
+<div class="fz" style="left: 69.24%; top: 37.27%; width: 15.10%"><div class="up" style="animation-delay: 0.71s"><div class="hop" style="position: relative"><img src="assets/s_cheese.webp" alt=""><span style="position: absolute; left: 41.9%; top: 24.0%; width: 4.3%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; transform: translate(-50%, -50%)"></span><span class="eye" style="left: 41.9%; top: 24.0%; width: 4.3%; aspect-ratio: 1; animation-delay: -8.8s"></span></div></div></div>
+<div class="fz" style="left: 86.97%; top: 1.86%; width: 12.97%"><div class="up" style="animation-delay: 0.78s"><div class="hop" style="position: relative"><img src="assets/s_stool.webp" alt=""><span style="position: absolute; left: 30.3%; top: 30.9%; width: 5.1%; aspect-ratio: 1; border-radius: 50%; background: #ffffff; transform: translate(-50%, -50%)"></span><span class="eye" style="left: 30.3%; top: 30.9%; width: 5.1%; aspect-ratio: 1; animation-delay: -9.9s"></span></div></div></div>
+<svg class="steam" viewBox="0 0 60 80" aria-hidden="true" style="position: absolute; left: 66%; top: 10%; width: 4%; fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round"><path d="M18 76c-14-16 14-24 2-40S24 12 18 2"></path><path d="M40 76c-14-16 14-24 2-40s4-24-2-34"></path></svg>
+</div>
+<div aria-hidden="true" style="height: 46px; background: #f1eee9; border-top: 5px solid #ffffff; box-shadow: inset 0 12px 0 #e4dfd6, inset 0 15px 0 #ffffff"></div>
+</section>
+
+<nav class="tri" aria-label="Collections" style="background: #f1eee9">
+<a href="#stickers"><img src="assets/cheesy.webp" alt="" style="width: 74px"><span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1">Wall stickers</span>from £6.50</span></a>
+<a href="#prints"><img src="assets/star.webp" alt="" style="width: 78px"><span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1">A5 prints</span>£8.00 each</span></a>
+<a href="#club"><svg width="70" height="50" viewBox="0 0 70 50" aria-hidden="true"><rect x="1.5" y="1.5" width="67" height="47" rx="3" fill="#fff" stroke="#14181a" stroke-width="2"></rect><path d="M2 3l33 25L68 3" fill="none" stroke="#14181a" stroke-width="2"></path><circle cx="35" cy="28" r="7" fill="#2f7f90"></circle></svg><span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1">Mouse Mail Club</span>£12.00 a month</span></a>
+</nav>
+
+<section id="stickers" class="sec">
+<div class="wrap">
+<h2 class="h2" style="text-align: center">Who’s moving in first?</h2>
+<p style="text-align: center; max-width: 36em; margin: 16px auto 48px">Peel one off, find it a corner, press it on. They’re made to come away again when you redecorate.</p>
+<div class="trio">
+<article class="prod" style="text-align: center"><div class="tile" data-reveal="1" style="background: #aec4c2"><div class="slap"><img class="die" src="assets/bath.webp" alt="Bath Mouse sticker: a mouse in a shower cap in a tin bath with a rubber duck" style="width: 100%; display: block"></div></div>
+<h3 style="font-size: 32px; line-height: 1.1; margin-top: 22px">Bath Mouse</h3><p style="margin: 6px auto 16px; max-width: 24em">Had a long day, needs a long soak. Happiest next to a sink.</p><button class="btn" type="button" data-click="addBath">Add sticker, £6.50</button></article>
+<article class="prod" style="text-align: center"><div class="tile" data-reveal="1" style="background: #c4cba9"><div class="slap" style="animation-delay: .14s"><img class="die" src="assets/cheesy.webp" alt="Cheesy Mouse sticker: a grey mouse nibbling a huge block of cheese" style="width: 100%; display: block"></div></div>
+<h3 style="font-size: 32px; line-height: 1.1; margin-top: 22px">Cheesy Mouse</h3><p style="margin: 6px auto 16px; max-width: 24em">Would love to be tucked away in your cupboard with the cheddar.</p><button class="btn" type="button" data-click="addCheesy">Add sticker, £6.50</button></article>
+<article class="prod" style="text-align: center"><div class="tile" data-reveal="1" style="background: #e4dfd6"><div class="slap" style="animation-delay: .28s"><img class="die" src="assets/star.webp" alt="Star Gazing Mouse sticker: a mouse in a teal blanket beside a brass telescope" style="width: 100%; display: block"></div></div>
+<h3 style="font-size: 32px; line-height: 1.1; margin-top: 22px">Star Gazing Mouse</h3><p style="margin: 6px auto 16px; max-width: 24em">Wrapped in a cosy blanket, daydreaming at the nearest window.</p><button class="btn" type="button" data-click="addStar">Add sticker, £6.50</button></article>
+</div>
+</div>
+</section>
+
+<section class="split" style="background: #c4cba9">
+<div style="position: relative; overflow: hidden; line-height: 0"><img src="assets/wallmice.webp" alt="Two painted mice on a green wall, one on a plug socket and one on the skirting board, playing with a ball" style="width: 100%; height: 100%; object-fit: cover; display: block"><div class="ballx" aria-hidden="true"><img class="bally" src="assets/ball.webp" alt=""></div></div>
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding: clamp(44px, 6vw, 96px) clamp(24px, 5vw, 80px)">
+<h2 class="h2">The mice that started it all</h2>
+<p style="max-width: 30em; font-size: 18px">Two mice, one ball and your wall. Put one on the plug socket and the other on the skirting board, then see how far the ball can travel.</p>
+<button class="btn ink" type="button" data-click="addBall">Add Playing with a Ball Mice, £12.00</button>
+</div>
+</section>
+
+<section id="prints" class="sec" style="background: #f1eee9; overflow: hidden">
+<div class="wrap">
+<h2 class="h2" style="text-align: center">Or hang them properly</h2>
+<p style="text-align: center; max-width: 34em; margin: 16px auto 0">These four also come as A5 prints on quality paper, £8.00 each. Frame not included.</p>
+</div>
+<div aria-hidden="true" style="height: 12px; margin-top: 48px; background: #ffffff; border-bottom: 3px solid #d9d4cb"></div>
+<div class="wrap" style="padding-top: 34px">
+<div class="prints">
+<article class="print" style="text-align: center"><div class="hang" style="position: relative"><svg viewBox="0 0 200 40" aria-hidden="true" style="position: absolute; left: 20%; top: -34px; width: 60%; height: 36px" preserveAspectRatio="none"><path d="M0 40L100 2l100 38" fill="none" stroke="#6f6a60" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg><div style="background: #ffffff; border: 9px solid #14181a; padding: 12px; box-shadow: 0 14px 22px rgba(40,35,25,.24)"><img src="assets/p_star.webp" alt="Star Gazing Mouse print: a mouse in a teal blanket with a telescope" style="display: block; width: 100%; aspect-ratio: 148/176; object-fit: contain"></div></div>
+<h3 style="font-size: 27px; line-height: 1.1; margin: 26px 0 14px; min-height: 1.1em">Star Gazing Mouse</h3><button class="btn" type="button" data-click="pStar">Add print, £8.00</button></article>
+<article class="print" style="text-align: center"><div class="hang" style="position: relative"><svg viewBox="0 0 200 40" aria-hidden="true" style="position: absolute; left: 20%; top: -34px; width: 60%; height: 36px" preserveAspectRatio="none"><path d="M0 40L100 2l100 38" fill="none" stroke="#6f6a60" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg><div style="background: #ffffff; border: 9px solid #14181a; padding: 12px; box-shadow: 0 14px 22px rgba(40,35,25,.24)"><img src="assets/p_cheesy.webp" alt="Cheesy Mouse print: a mouse nibbling a block of cheese" style="display: block; width: 100%; aspect-ratio: 148/176; object-fit: contain"></div></div>
+<h3 style="font-size: 27px; line-height: 1.1; margin: 26px 0 14px; min-height: 1.1em">Cheesy Mouse</h3><button class="btn" type="button" data-click="pCheesy">Add print, £8.00</button></article>
+<article class="print" style="text-align: center"><div class="hang" style="position: relative"><svg viewBox="0 0 200 40" aria-hidden="true" style="position: absolute; left: 20%; top: -34px; width: 60%; height: 36px" preserveAspectRatio="none"><path d="M0 40L100 2l100 38" fill="none" stroke="#6f6a60" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg><div style="background: #ffffff; border: 9px solid #14181a; padding: 12px; box-shadow: 0 14px 22px rgba(40,35,25,.24)"><img src="assets/p_bath.webp" alt="Bath Mouse print: a mouse in a tin bath" style="display: block; width: 100%; aspect-ratio: 148/176; object-fit: contain"></div></div>
+<h3 style="font-size: 27px; line-height: 1.1; margin: 26px 0 14px; min-height: 1.1em">Bath Mouse</h3><button class="btn" type="button" data-click="pBath">Add print, £8.00</button></article>
+<article class="print" style="text-align: center"><div class="hang" style="position: relative"><svg viewBox="0 0 200 40" aria-hidden="true" style="position: absolute; left: 20%; top: -34px; width: 60%; height: 36px" preserveAspectRatio="none"><path d="M0 40L100 2l100 38" fill="none" stroke="#6f6a60" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg><div style="background: #ffffff; border: 9px solid #14181a; padding: 12px; box-shadow: 0 14px 22px rgba(40,35,25,.24)"><img src="assets/ballphoto.webp" alt="Playing with a Ball Mice print: two mice on a wall playing with a ball" style="display: block; width: 100%; aspect-ratio: 148/176; object-fit: cover"></div></div>
+<h3 style="font-size: 27px; line-height: 1.1; margin: 26px 0 14px; min-height: 1.1em">Playing with a Ball Mice</h3><button class="btn" type="button" data-click="pBall">Add print, £8.00</button></article>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<div><h2 class="h2">Try them on a wall</h2><p style="max-width: 34em; margin-top: 12px">Drag the mice to their new spots, or use the arrow keys. Not shown to scale.</p></div>
+<div style="display: flex; align-items: center; gap: 10px" role="group" aria-label="Wall colour">
+<button class="sw" type="button" aria-label="Sage" aria-pressed="true" data-wall="#c4cba9" style="background: #c4cba9"></button>
+<button class="sw" type="button" aria-label="Duck-egg blue" aria-pressed="false" data-wall="#aec4c2" style="background: #aec4c2"></button>
+<button class="sw" type="button" aria-label="Teal" aria-pressed="false" data-wall="#2f7f90" style="background: #2f7f90"></button>
+<button class="sw" type="button" aria-label="Warm white" aria-pressed="false" data-wall="#e4dfd6" style="background: #e4dfd6"></button>
+</div>
+</div>
+<div class="stage" style="background: #c4cba9">
+<svg class="win" viewBox="0 0 300 260" role="img" aria-label="A window at night" style="position: absolute; right: 7%; top: 0; width: 27%; min-width: 150px"><rect x="8" y="-10" width="284" height="250" fill="#fff"></rect><rect x="24" y="-10" width="120" height="234" fill="#143c48"></rect><rect x="156" y="-10" width="120" height="234" fill="#143c48"></rect><path d="M0 238h300v16H0z" fill="#fff"></path><path d="M0 252h300v3H0z" fill="#cfc9be"></path><g fill="#fff"><circle cx="50" cy="40" r="2.5"></circle><circle cx="96" cy="86" r="1.8"></circle><circle cx="70" cy="150" r="2"></circle><circle cx="124" cy="24" r="1.8"></circle><circle cx="186" cy="120" r="2.2"></circle><circle cx="250" cy="150" r="1.8"></circle><circle cx="206" cy="180" r="1.6"></circle></g><path d="M238 40a22 22 0 1 0 14 38 26 26 0 0 1-14-38z" fill="#f1eee9"></path></svg>
+<svg class="sock" viewBox="0 0 150 90" role="img" aria-label="A double plug socket" style="position: absolute; left: 32%; bottom: 150px; width: 128px"><rect x="1" y="1" width="148" height="88" rx="4" fill="#fff" stroke="#cfc9be" stroke-width="2"></rect><g fill="#14181a"><rect x="36" y="38" width="6" height="11"></rect><rect x="23" y="58" width="11" height="6"></rect><rect x="44" y="58" width="11" height="6"></rect><rect x="108" y="38" width="6" height="11"></rect><rect x="95" y="58" width="11" height="6"></rect><rect x="116" y="58" width="11" height="6"></rect></g><g fill="#f1eee9" stroke="#cfc9be"><rect x="60" y="12" width="13" height="22"></rect><rect x="77" y="12" width="13" height="22"></rect></g></svg>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #fbfaf7; border-top: 3px solid #fff; box-shadow: inset 0 14px 0 #ebe7df, inset 0 18px 0 #fff"></div>
+<button class="stk" type="button" aria-label="Move Cheesy Mouse" style="left: 3%; top: 47%; z-index: 1"><img class="die" src="assets/cheesy.webp" alt="" draggable="false"></button>
+<button class="stk" type="button" aria-label="Move Bath Mouse" style="left: 37%; top: 14%; z-index: 2"><img class="die" src="assets/bath.webp" alt="" draggable="false"></button>
+<button class="stk" type="button" aria-label="Move Star Gazing Mouse" style="left: 70%; top: 50%; z-index: 3"><img class="die" src="assets/star.webp" alt="" draggable="false"></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; margin-top: 28px"><button class="btn ink" type="button" data-click="addAll">Add all three, £19.50</button><p>That includes free UK delivery.</p></div>
+</div>
+</section>
+
+<section id="club" class="sec" style="background: #aec4c2; overflow: hidden">
+<div class="wrap club">
+<div class="env" data-reveal="1" role="img" aria-label="An open envelope with a letter, a print and a sticker coming out of it">
+<svg viewBox="0 0 600 300" style="left: 0; bottom: 0; width: 100%"><rect x="20" y="10" width="560" height="280" rx="8" fill="#1f5f6e"></rect></svg>
+<svg class="flap" viewBox="0 0 560 190" style="left: 3.3%; bottom: 51.7%; width: 93.4%; transform-origin: 50% 100%"><path d="M0 190L262 10q18-12 36 0l262 180z" fill="#2a7383"></path></svg>
+<div class="rise" style="left: 5%; bottom: 16%; width: 44%; aspect-ratio: 148/210; background: #ffffff; box-shadow: 0 6px 18px rgba(20,40,45,.2); rotate: -7deg; padding: 6% 12% 6% 5%; box-sizing: border-box; font: italic clamp(12.5px, 1.600vw, 21px)/1.350 'Instrument Serif', serif">Dear housemate,<br><br>You’ll never guess where I’ve been hiding this month…</div>
+<div class="rise" style="left: 42%; bottom: 21%; width: 34%; aspect-ratio: 148/210; background: #f1eee9; border: 10px solid #fff; box-shadow: 0 6px 18px rgba(20,40,45,.2); rotate: 3deg; box-sizing: border-box; display: flex; align-items: center; animation-delay: .12s"><img src="assets/s_cup.webp" alt="" style="width: 100%"></div>
+<div class="rise" style="left: 75%; bottom: 38%; width: 18%; rotate: 9deg; animation-delay: .24s"><img class="die" src="assets/s_stool.webp" alt="" style="width: 100%; display: block"></div>
+<svg viewBox="0 0 600 300" style="left: 0; bottom: 0; width: 100%"><path d="M20 14l262 158q18 11 36 0L580 14v268q0 8-8 8H28q-8 0-8-8z" fill="#2f7f90"></path><path d="M24 286l214-140M576 286L362 146" stroke="#1f5f6e" stroke-width="2" fill="none"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 class="h2">A different mouse writes to you every month</h2>
+<p style="font-size: 18px; max-width: 32em">Mouse Mail Club is a real letter in the post: what one mouse has been up to and where they’ve been hiding in the house. With it come a print and a sticker of that mouse, made only for subscribers.</p>
+<button class="btn ink" type="button" data-click="addClub">Join for £12.00 a month</button>
+<p>Renews monthly. Skip or cancel anytime.</p>
+</div>
+</div>
+</section>
+
+<section id="story" class="sec">
+<div class="wrap">
+<h2 class="h2" style="text-align: center">Painting mice until my husband notices</h2>
+<p style="text-align: center; max-width: 36em; margin: 16px auto 44px">It began with a pencil sketch beside a plug socket. Day 1 has now been viewed 2.5 million times.</p>
+<div class="vids">
+<figure class="vid"><video muted src="assets/painting.mp4" loop playsinline preload="metadata" aria-label="Clips of mice being painted onto walls around the house"></video><button type="button" data-click="toggleVideo" aria-label="Play video" data-label="videoLabel" style="position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #ffffff; color: #14181a; cursor: pointer; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" data-icon="videoIcon"></path></svg></button></figure>
+<figure class="vid"><img src="assets/vid1.webp" alt="Day 1 of painting mice until my husband notices, 2.5 million views"></figure>
+<figure class="vid"><img src="assets/vid2.webp" alt="Day 2 of painting mice around the house till my husband notices, 205 thousand views"></figure>
+<figure class="vid"><img src="assets/vid3.webp" alt="Day 3 of painting whimsical mice around my house, 92 thousand views"></figure>
+</div>
+<p style="text-align: center; margin-top: 32px">Follow the adventures on <a href="https://www.tiktok.com/@puddleduckcafe">TikTok</a>, <a href="https://www.instagram.com/puddleduckcafe">Instagram</a> and <a href="https://www.facebook.com/p/Puddleduck-Caf%C3%A9-Gallery-100091716860088/">Facebook</a>.</p>
+</div>
+</section>
+
+<section class="news dark" style="background: #2f7f90; color: #ffffff; position: relative; padding-top: 88px">
+<div class="wrap" style="text-align: center; padding-bottom: 210px">
+<h2 class="h2">Hear when the next mouse moves in</h2>
+<p style="margin: 14px auto 28px; max-width: 32em">New characters and Mouse Mail Club news, by email.</p>
+<form data-if="notJoined" class="form"><label for="pd-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Email address</label><input id="pd-email" type="email" required placeholder="Your email address" autocomplete="email" style="flex: 1; min-height: 52px; min-width: 0; padding: 0 22px; border: 0; border-radius: 99px; font: 16px 'Instrument Sans', sans-serif; background: #ffffff; color: #14181a; box-sizing: border-box"><button class="btn" type="submit">Sign up</button></form>
+<p data-if="joined" hidden role="status" style="font-family: 'Instrument Serif', serif; font-size: 28px; min-height: 52px">Thank you. A mouse will be in touch.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #fbfaf7; border-top: 5px solid #fff; box-shadow: inset 0 16px 0 #e4dfd6, inset 0 20px 0 #ffffff"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; margin-left: -80px; width: 160px; height: 122px; border-radius: 80px 80px 0 0; background: #17323a; overflow: hidden"><img class="peek" src="assets/cheesy.webp" alt="" style="position: absolute; bottom: 0; left: 12px; width: 134px"></div>
+</section>
+</main>
+
+<section style="padding-block: 56px" aria-label="Good to know">
+<div class="wrap perks">
+<div><h3 style="font-size: 26px; line-height: 1.15">Free UK delivery over £10</h3><p style="margin-top: 6px">Otherwise £1.50 for stickers and £2.00 for prints.</p></div>
+<div><h3 style="font-size: 26px; line-height: 1.15">3 to 5 business days</h3><p style="margin-top: 6px">Or Express in 1 to 2 business days for £4.99.</p></div>
+<div><h3 style="font-size: 26px; line-height: 1.15">Made to be removable</h3><p style="margin-top: 6px">Warm lightly with a hair dryer first. Stickers may not come off in one piece.</p></div>
+<div><h3 style="font-size: 26px; line-height: 1.15">Designed by hand</h3><p style="margin-top: 6px">Every mouse starts as a sketch before it reaches your wall.</p></div>
+</div>
+</section>
+
+<footer style="background: #aec4c2; padding-block: 64px 28px">
+<div class="wrap">
+<div class="foot">
+<div><h3 style="font-size: 28px; margin-bottom: 8px">Shop</h3><a href="#stickers">Wall stickers</a><br><a href="#prints">A5 prints</a><br><a href="#club">Mouse Mail Club</a></div>
+<div><h3 style="font-size: 28px; margin-bottom: 8px">Help</h3><a href="#top">Delivery</a><br><a href="#top">Returns</a><br><a href="#top">FAQ</a><br><a href="#top">Contact</a></div>
+<div><h3 style="font-size: 28px; margin-bottom: 8px">About</h3><a href="#story">Our story</a><br><a href="#top">Café and gallery</a></div>
+<div><h3 style="font-size: 28px; margin-bottom: 8px">Stay connected</h3><a href="https://www.tiktok.com/@puddleduckcafe">TikTok</a><br><a href="https://www.instagram.com/puddleduckcafe">Instagram</a><br><a href="https://www.facebook.com/p/Puddleduck-Caf%C3%A9-Gallery-100091716860088/">Facebook</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #14181a; font-size: 15px"><span style="flex: 1 1 200px">© 2026 Puddleduck Cafe</span><a href="https://puddleduckcafe.co.uk/policies/privacy-policy">Privacy</a><a href="https://puddleduckcafe.co.uk/policies/refund-policy">Refunds</a><a href="https://puddleduckcafe.co.uk/policies/subscription-policy">Subscriptions</a></div>
+</div>
+</footer>
+</div>
+</body>
+</html>
